@@ -5,11 +5,9 @@ import os
 import random
 import sys
 
-from card_game import CardGame
 from casino import Casino
-from deck import Deck
 from file_io import ConsoleInput, ConsoleWriter, FileInput, FileWriter, GameIO
-from roulette_game import RouletteGame
+from game_factory import build_games
 
 # Папка з main.py: файли шукаємо поруч із програмою, а не в папці, з якої запущено термінал
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -42,18 +40,6 @@ def read_int_setting(settings: dict, key: str, default: int) -> int:
     except ValueError:
         logger.warning("Некоректне значення @%s=%r, використано %s", key, value, default)
         return default
-
-
-def build_games(rng: random.Random) -> dict:
-    """Створює ігри казино. Єдиний генератор випадкових чисел передається в усі ігри."""
-    def deck_factory(is_blackjack: bool) -> Deck:
-        return Deck(is_blackjack, rng)
-
-    return {
-        "21": CardGame("Гра 21", is_blackjack=False, deck_factory=deck_factory),
-        "bj": CardGame("Блекджек", is_blackjack=True, deck_factory=deck_factory),
-        "roulette": RouletteGame(rng),
-    }
 
 
 def run(input_path: str, output_path: str) -> int:

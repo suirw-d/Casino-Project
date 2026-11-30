@@ -34,6 +34,25 @@ python main.py [input.txt] [output.txt]
 python -m unittest
 ```
 
+## Веб-версія (клієнт HTML + JavaScript і сервер Python)
+
+Браузер відправляє запит на сервер, сервер обробляє його логікою казино (ті самі класи ігор) і повертає JSON, який JavaScript показує на сторінці. Додатково нічого встановлювати не треба, лише Python.
+
+```
+python server.py            # далі відкрити http://localhost:8000
+python server.py 9000       # інший порт
+```
+
+| Метод і шлях | Тіло запиту (JSON) | Що робить |
+|---|---|---|
+| `GET /api/state?session=<id>` | — | повертає баланс гравця |
+| `POST /api/play` | `{session, game: "21"\|"bj"\|"roulette", bet, action: "hit"\|"stand"` або `choice: "red"\|"black"\|"zero"}` | одна гра, повертає результат, баланс і текст гри |
+| `POST /api/simulate` | `{session, bet, rounds}` | симуляція ігор у «21» |
+| `POST /api/reset` | `{session}` | скидає баланс |
+
+Файли: `server.py` (HTTP), `web_service.py` (обробка запитів), `web/index.html`, `web/app.js`, `web/style.css` (клієнт).
+Помилки запиту (неправильна ставка, невідома гра тощо) повертаються як `{"ok": false, "error": "..."}` з кодом 400.
+
 ## About
 
 This project was created as an university assignment as well as just to practice programming skills and to explore how to use github in a team.
