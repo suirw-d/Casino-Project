@@ -3,10 +3,12 @@
 Запуск:  python server.py [порт]     далі відкрити  http://localhost:8000
 
 Маршрути:
-  GET  /                 -> сторінка web/index.html
-  GET  /static/<файл>    -> web/style.css, web/app.js
+  GET  /                 -> сторінка web/static/index.html
+  GET  /static/<файл>    -> web/static/style.css, web/static/app.js
   GET  /api/state        -> ?session=<id>             баланс гравця
-  POST /api/play         -> {session, game, bet, action | choice}
+  POST /api/play         -> {session, game, bet, action | choice}   гра одним запитом
+  POST /api/deal         -> {session, game: 21|bj, bet}            роздача карт
+  POST /api/move         -> {session, action: hit|stand}           хід гравця й результат
   POST /api/simulate     -> {session, bet, rounds}
   POST /api/reset        -> {session}
 """
@@ -17,14 +19,14 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from web_service import ApiError, CasinoService
+from web.service import ApiError, CasinoService
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-WEB_DIR = os.path.join(BASE_DIR, "web")
+WEB_DIR = os.path.join(BASE_DIR, "web", "static")
 DEFAULT_PORT = 8000
 MAX_BODY = 10_000
 
-# Єдині файли, які можна віддавати клієнту (захист від виходу за межі папки web)
+# Єдині файли, які можна віддавати клієнту (захист від виходу за межі папки web/static)
 STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/index.html": ("index.html", "text/html; charset=utf-8"),
@@ -64,6 +66,8 @@ class CasinoHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         routes = {
             "/api/play": self.service.play,
+            "/api/deal": self.service.deal,
+            "/api/move": self.service.move,
             "/api/simulate": self.service.simulate,
             "/api/reset": lambda body: self.service.reset(body.get("session")),
         }

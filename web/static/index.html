@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Казино ДОДЕПОВКА</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>🎰 Казино «ДОДЕПОВКА»</h1>
+    <div class="balance">Баланс: <strong id="balance">…</strong>
+        <button id="reset" class="ghost" type="button">Скинути</button>
+    </div>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Гра</h2>
+
+        <label for="game">Оберіть гру</label>
+        <select id="game">
+            <option value="21">Гра 21 (36 карт)</option>
+            <option value="bj">Блекджек (52 карти)</option>
+            <option value="roulette">Рулетка</option>
+            <option value="simulate">Симуляція ігор (21)</option>
+        </select>
+
+        <label for="bet">Ставка, $</label>
+        <input id="bet" type="number" min="1" step="1" value="10">
+
+
+        <div id="opt-roulette" class="options" hidden>
+            <label for="choice">Ставка на</label>
+            <select id="choice">
+                <option value="red">Червоне (x2)</option>
+                <option value="black">Чорне (x2)</option>
+                <option value="zero">Зеро (x14)</option>
+            </select>
+        </div>
+
+        <div id="opt-simulate" class="options" hidden>
+            <label for="rounds">Скільки ігор симулювати (1–1000)</label>
+            <input id="rounds" type="number" min="1" max="1000" step="1" value="25">
+        </div>
+
+        <button id="play" type="button">Зіграти</button>
+
+        <div id="moves" class="moves" hidden>
+            <p>Ваші карти — праворуч. Що робите?</p>
+            <button id="hit" type="button">Добрати карту</button>
+            <button id="stand" type="button" class="secondary">Пас</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel">
+        <h2>Результат</h2>
+        <div id="banner" class="banner" hidden></div>
+        <div id="cards" class="cards" hidden></div>
+        <pre id="log" aria-live="polite">Зробіть ставку й натисніть «Зіграти».
+Запит піде на сервер, там його обробить логіка казино, а відповідь повернеться сюди.</pre>
+    </section>
+</main>
+
+<footer>
+    <details>
+        <summary>Що відправлено на сервер і що повернулося</summary>
+        <pre id="raw">—</pre>
+    </details>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

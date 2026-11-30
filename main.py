@@ -5,9 +5,9 @@ import os
 import random
 import sys
 
-from casino import Casino
-from file_io import ConsoleInput, ConsoleWriter, FileInput, FileWriter, GameIO
-from game_factory import build_games
+from core.casino import Casino
+from gameio.file_io import ConsoleInput, ConsoleWriter, FileInput, FileWriter, GameIO
+from games.game_factory import build_games
 
 # Папка з main.py: файли шукаємо поруч із програмою, а не в папці, з якої запущено термінал
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
